@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XAVI8ER VUELVE TE EXTRAÑO</title>
+    <!-- Google Fonts para un diseño tierno y moderno -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-principal: #fcd7d9;
+            --color-secundario: #fca3b7;
+            --color-acento: #ff6b8b;
+            --color-oso: #b5836a;
+            --color-oso-claro: #d7a98c;
+            --color-texto: #5a4741;
+            --blanco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: #fff5f6;
+            color: var(--color-texto);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--color-acento);
+            text-align: center;
+        }
+
+        /* Barra de navegación */
+        nav {
+            background-color: var(--blanco);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--color-oso);
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--color-principal);
+            color: var(--color-acento);
+        }
+
+        /* Contenedores Principales */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: var(--blanco);
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(254, 163, 183, 0.2);
+            border: 3px dashed var(--color-principal);
+        }
+
+        /* Encabezado */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, var(--color-principal) 0%, #fff5f6 100%);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            text-shadow: 2px 2px var(--blanco);
+            margin-bottom: 10px;
+            animation: latido 2s infinite;
+        }
+
+        .oso-banner {
+            font-size: 5rem;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        /* Sección Carta */
+        .carta-box {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .carta-box p {
+            margin-bottom: 20px;
+        }
+
+        .destacado {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-acento);
+        }
+
+        /* Botones Interactivos */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            background-color: var(--color-secundario);
+            color: var(--blanco);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(252, 163, 183, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background-color: var(--color-acento);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.6);
+        }
+
+        /* El botón escurridizo "No" */
+        #btn-no {
+            background-color: #d1c7bd;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Mensajes dinámicos */
+        #mensaje-dinamico {
+            margin-top: 25px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-oso);
+            min-height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        /* Sección de Contacto y Mapa */
+        .grid-contacto {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-contacto { grid-template-columns: 1fr; }
+            header h1 { font-size: 2rem; }
+        }
+
+        .mapa-container {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid var(--color-principal);
+            height: 300px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .formulario-contacto {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .formulario-contacto input, .formulario-contacto textarea {
+            padding: 12px;
+            border: 2px solid var(--color-principal);
+            border-radius: 15px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .formulario-contacto input:focus, .formulario-contacto textarea:focus {
+            border-color: var(--color-acento);
+        }
+
+        /* Sección de Pago */
+        .pago-box {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .metodos-pago {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+        }
+
+        .tarjeta-pago {
+            border: 2px solid var(--color-principal);
+            padding: 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 150px;
+            background: #fffdfd;
+        }
+
+        .tarjeta-pago:hover {
+            border-color: var(--color-acento);
+            transform: scale(1.05);
+            background: var(--color-principal);
+        }
+
+        .tarjeta-pago .icono {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Sistema de partículas (Ositos flotantes) */
+        .particula {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 1.5rem;
+            animation: flotarParticula 4s linear forwards;
+        }
+
+        /* Animaciones */
+        @keyframes latido {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes flotarParticula {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--color-oso);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menú de Navegación -->
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#carta">Mi Carta</a>
+        <a href="#contacto">¿Dónde vernos?</a>
+        <a href="#pago">Cita Ideal</a>
+    </nav>
+
+    <!-- Encabezado con Título Principal -->
+    <header id="inicio">
+        <h1>XAVI8ER VUELVE TE EXTRAÑO</h1>
+        <p style="font-size: 1.2rem; font-weight: 600;">La vida no es lo mismo sin mi osito favorito 🧸</p>
+        <div class="oso-banner">🧸❤️🐼</div>
+    </header>
+
+    <!-- Sección de la Carta -->
+    <section class="container" id="carta">
+        <h2>Para: Xavier</h2>
+        <div class="carta-box">
+            <p>Hola Xavi, te escribo esto porque el silencio de tu ausencia es demasiado ruidoso. Cada rincón me recuerda a las risas que compartíamos y a los abrazos de osito que siempre me hacían sentir a salvo de todo.</p>
+            <p class="destacado">No hay un solo día en el que no mire mi teléfono esperando ver un mensaje tuyo.</p>
+            <p>Sé que las cosas pueden ser difíciles, pero los ositos no se rinden tan fácil. Extraño tus ojos, tu forma de hablar y la complicidad que solo nosotros teníamos. Por favor, hablemos. Vuelve a mí.</p>
+            
+            <!-- Botones Interactivos Principales -->
+            <div class="btn-group">
+                <button class="btn" onclick="mostrarMensaje('amor')">❤️ ¿Me perdonas?</button>
+                <button class="btn" onclick="mostrarMensaje('recuerdo')">✨ Recordar algo lindo</button>
+                <button class="btn" onclick="lanzarOsitos()">🧸 Enviar Abrazo Virtual</button>
+            </div>
+
+            <!-- Zona dinámica de respuestas -->
+            <div id="mensaje-dinamico">Mira aquí abajo después de presionar un botón... 👇</div>
+
+            <hr style="border: 1px dashed var(--color-principal); margin: 40px 0;">
+
+            <!-- Pregunta Interactiva Divertida -->
+            <h3 style="margin-bottom: 15px;">¿Quieres que nos veamos hoy para tomar un café?</h3>
+            <div class="btn-group" style="position: relative; min-height: 80px;">
+                <button class="btn" onclick="mostrarMensaje('si')">¡SÍ, CLARO! 😍</button>
+                <button class="btn" id="btn-no" onmouseover="escaparBoton()" onclick="escaparBoton()">No 😢</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto y Mapa -->
+    <section class="container" id="contacto">
+        <h2>¿Dónde nos reencontramos, Xavier?</h2>
+        <p style="text-align: center; margin-bottom: 20px;">Dime dónde y cuándo, yo estaré esperándote con los brazos abiertos en nuestro lugar especial.</p>
+        
+        <div class="grid-contacto">
+            <!-- Formulario Dinámico -->
+            <div class="formulario-contacto">
+                <h3>Envíame una señal</h3>
+                <input type="text" id="nombreContacto" placeholder="Tu nombre (Xavi... 🧸)" required>
+                <textarea id="mensajeContacto" rows="4" placeholder="Escribe aquí cuándo nos vemos o lo que sientas..." required></textarea>
+                <button class="btn" onclick="enviarMensajeSimulado()">Enviar Mensaje Directo al Corazón</button>
+            </div>
+
+            <!-- Mapa de Google Embebido -->
+            <div class="mapa-container">
+                <!-- Se usa una ubicación icónica romántica de ejemplo (puedes cambiar las coordenadas si lo deseas) -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.835434509374!2d144.95373531531615!3d-37.816279779751735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d4c2b349649%3A0xb6899234e561db11!2sEnvato!5e0!3m2!1ses!2scl!4v1619712345678!5m2!1ses!2scl" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Método de Pago Integrado (Simulado/Cita) -->
+    <section class="container" id="pago">
+        <h2>Fondo Especial para Nuestra Cita</h2>
+        <p style="text-align: center;">Hagamos un trato: la próxima ronda de postres de osito e invitadas corre por nuestra cuenta. ¡Selecciona tu método de reserva!</p>
+        
+        <div class="pago-box">
+            <div class="metodos-pago">
+                <div class="tarjeta-pago" onclick="procesarPago('PayPal')">
+                    <div class="icono">🅿️</div>
+                    <strong>PayPal</strong>
+                    <p style="font-size:0.8rem; margin-top:5px; color:#666;">Rápido y Seguro</p>
+                </div>
+                <div class="tarjeta-pago" onclick="procesarPago('Tarjeta de Crédito')">
+                    <div class="icono">💳</div>
+                    <strong>Tarjeta</strong>
+                    <p style="font-size:0.8rem; margin-top:5px; color:#666;">Visa / MasterCard</p>
+                </div>
+            </div>
+            <div id="status-pago" style="margin-top: 20px; font-weight: 600; color: var(--color-acento);"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Hecho con todo el amor del mundo y muchos ositos tristes para XAVI8ER. Por favor vuelve. 🧸❤️</p>
+    </footer>
+
+    <!-- Lógica Interactiva con JavaScript -->
+    <script>
+        // Mensajes dinámicos aleatorios para la carta
+        const recuerdos = [
+            "¿Te acuerdas de cuando nos quedamos hablando hasta la madrugada? 🌌",
+            "Extraño el olor de tus abrazos, siempre sabían a hogar. 🏡",
+            "Tengo guardado cada pequeño detalle que me diste. Nada se borra. 📝",
+            "Nuestra canción sonó ayer en la radio y juro que sentí que estabas al lado mío. 🎵"
+        ];
+
+        function mostrarMensaje(tipo) {
+            const display = document.getElementById('mensaje-dinamico');
+            display.style.opacity = 0;
+
+            setTimeout(() => {
+                if (tipo === 'amor') {
+                    display.innerHTML = "💝 <strong>Xavier:</strong> Mi corazón dice que sí un millón de veces. Solo faltas tú.";
+                } else if (tipo === 'recuerdo') {
+                    const rdn = recuerdos[Math.floor(Math.random() * recuerdos.length)];
+                    display.innerHTML = `✨ <strong>Un lindo recuerdo:</strong> ${rdn}`;
+                } else if (tipo === 'si') {
+                    display.innerHTML = "🎉 ¡SABÍA QUE DIRÍAS QUE SÍ! Te espero allí, mi osito hermoso. 🧸❤️";
+                    lanzarOsitos();
+                }
+                display.style.opacity = 1;
+            }, 200);
+        }
+
+        // Generador de partículas (Ositos y corazones voladores)
+        function lanzarOsitos() {
+            const emojis = ['🧸', '❤️', '🐻', '💖', '🥺'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const particula = document.createElement('div');
+                    particula.classList.add('particula');
+                    particula.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    
+                    // Posición horizontal aleatoria
+                    particula.style.left = Math.random() * 100 + 'vw';
+                    // Tamaño aleatorio
+                    particula.style.fontSize = Math.random() * 20 + 20 + 'px';
+                    // Velocidad de animación variable
+                    particula.style.animationDuration = Math.random() * 2 + 2 + 's';
+                    
+                    document.body.appendChild(particula);
+
+                    // Eliminar del DOM tras terminar la animación
+                    setTimeout(() => {
+                        particula.remove();
+                    }, 4000);
+                }, i * 100);
+            }
+            
+            const display = document.getElementById('mensaje-dinamico');
+            display.innerHTML = "🧸 ¡Te he enviado una ráfaga de 30 abrazos de oso directo a donde estés!";
+        }
+
+        // El famoso botón "No" que escapa del cursor
+        function escaparBoton() {
+            const btnNo = document.getElementById('btn-no');
+            // Genera coordenadas aleatorias dentro del rango de la pantalla visible
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 20);
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+            
+            // Mensaje divertido de persistencia
+            document.getElementById('mensaje-dinamico').innerHTML = "😏 ¡Ey, Xavi! No puedes decirme que no tan fácil... ¡Inténtalo otra vez! 🧸";
+        }
+
+        // Simulación de envío de formulario de contacto
+        function enviarMensajeSimulado() {
+            const nombre = document.getElementById('nombreContacto').value;
+            const msg = document.getElementById('mensajeContacto').value;
+
+            if(!nombre || !msg) {
+                alert("Por favor, llena los campos para enviar tu señal. 🥺");
+                return;
+            }
+
+            alert(`✨ ¡Señal enviada con éxito! ✨\n\nXavier, tu mensaje ha cruzado el cielo de los ositos. Esperando respuesta inmediata...`);
+            document.getElementById('nombreContacto').value = "";
+            document.getElementById('mensajeContacto').value = "";
+        }
+
+        // Simulación interactiva del Método de Pago
+        function procesarPago(metodo) {
+            const statusBox = document.getElementById('status-pago');
+            statusBox.innerHTML = `🔄 Conectando de forma segura con la pasarela de ${metodo}...`;
+            
+            setTimeout(() => {
+                statusBox.innerHTML = `🎟️ <strong>¡Reserva de Cita Exitosa!</strong><br>Se ha configurado un fondo simbólico para los cafés con Xavier mediante ${metodo}. ¡Ya no hay excusas para no volver! ☕🥧`;
+                lanzarOsitos();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
